@@ -225,7 +225,7 @@ async def get_habit_stats(habit_id: str):
             current_streak = temp_streak
     
     # Calculate completion rate (last 30 days)
-    thirty_days_ago = (datetime.now().date() - datetime.timedelta(days=30)).strftime("%Y-%m-%d")
+    thirty_days_ago = (datetime.now().date() - timedelta(days=30)).strftime("%Y-%m-%d")
     recent_entries = [entry for entry in entries if entry["date"] >= thirty_days_ago]
     total_days = min(30, len(recent_entries))
     completed_days = len([entry for entry in recent_entries if entry["completed"]])
