@@ -272,12 +272,19 @@ export default function Index() {
             <Text style={[styles.emptySubtitle, { color: theme.textSecondary }]}>
               Create your first habit to get started
             </Text>
-            <TouchableOpacity
-              style={[styles.createButton, { backgroundColor: theme.primary }]}
+            <Pressable
+              style={({ pressed }) => [
+                styles.createButton,
+                { backgroundColor: theme.primary },
+                pressed && { opacity: 0.8 }
+              ]}
               onPress={createSampleHabits}
+              accessible
+              accessibilityRole="button"
+              accessibilityLabel="Create sample habits to get started"
             >
               <Text style={styles.createButtonText}>Create Sample Habits</Text>
-            </TouchableOpacity>
+            </Pressable>
           </View>
         )}
       </ScrollView>
