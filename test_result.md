@@ -344,8 +344,11 @@ metadata:
 
 test_plan:
   current_focus:
-    - "All backend tasks completed and tested"
-  stuck_tasks: []
+    - "React Native web compatibility issues"
+    - "TouchableOpacity components not clickable in browser"
+  stuck_tasks:
+    - "Habit Completion Toggle"
+    - "Theme Toggle (Light/Dark Mode)"
   test_all: true
   test_priority: "high_first"
 
