@@ -221,7 +221,7 @@ async def get_habit_stats(habit_id: str):
         longest_streak = max(longest_streak, temp_streak)
         
         # Check if this is part of current streak (ending today or yesterday)
-        if entry["date"] == today or entry["date"] == (datetime.now().date() - datetime.timedelta(days=1)).strftime("%Y-%m-%d"):
+        if entry["date"] == today or entry["date"] == (datetime.now().date() - timedelta(days=1)).strftime("%Y-%m-%d"):
             current_streak = temp_streak
     
     # Calculate completion rate (last 30 days)
