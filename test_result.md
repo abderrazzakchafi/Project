@@ -201,15 +201,18 @@ frontend:
         
   - task: "Theme Toggle (Light/Dark Mode)"
     implemented: true
-    working: true
+    working: false
     file: "/app/frontend/app/index.tsx"
-    stuck_count: 0
+    stuck_count: 1
     priority: "medium"
     needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Theme toggle implemented with AsyncStorage persistence"
+      - working: false
+        agent: "testing"
+        comment: "Critical: Theme toggle button not accessible in web browser. Ionicons and TouchableOpacity not rendering as clickable elements. React Native web compatibility issue - functionality likely works on mobile devices but not via browser."
         
   - task: "Sample Habits Creation"
     implemented: true
