@@ -225,14 +225,18 @@ export default function Index() {
           <View style={styles.habitsContainer}>
             <Text style={[styles.sectionTitle, { color: theme.text }]}>Today's Habits</Text>
             {dashboardData.habits.map((habit) => (
-              <TouchableOpacity
+              <Pressable
                 key={habit.id}
-                style={[
+                style={({ pressed }) => [
                   styles.habitCard,
                   { backgroundColor: theme.surface },
-                  habit.completed_today && { borderLeftColor: habit.color, borderLeftWidth: 4 }
+                  habit.completed_today && { borderLeftColor: habit.color, borderLeftWidth: 4 },
+                  pressed && { opacity: 0.7 }
                 ]}
                 onPress={() => toggleHabitCompletion(habit)}
+                accessible
+                accessibilityRole="button"
+                accessibilityLabel={`${habit.name}, ${habit.completed_today ? 'completed' : 'not completed'}, tap to toggle`}
               >
                 <View style={styles.habitLeft}>
                   <View style={[styles.iconContainer, { backgroundColor: habit.color + '20' }]}>
