@@ -262,7 +262,7 @@ export default function Index() {
                     <Ionicons name="checkmark" size={20} color="white" />
                   )}
                 </View>
-              </TouchableOpacity>
+              </Pressable>
             ))}
           </View>
         ) : (
