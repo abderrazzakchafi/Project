@@ -176,13 +176,19 @@ export default function Index() {
             {format(new Date(), 'EEEE, MMMM do')}
           </Text>
         </View>
-        <TouchableOpacity onPress={toggleTheme} style={styles.themeButton}>
+        <Pressable 
+          onPress={toggleTheme} 
+          style={styles.themeButton}
+          accessible
+          accessibilityRole="button"
+          accessibilityLabel={darkMode ? "Switch to light mode" : "Switch to dark mode"}
+        >
           <Ionicons 
             name={darkMode ? 'sunny' : 'moon'} 
             size={24} 
             color={theme.primary} 
           />
-        </TouchableOpacity>
+        </Pressable>
       </View>
 
       {/* Stats Card */}
