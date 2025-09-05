@@ -186,15 +186,18 @@ frontend:
         
   - task: "Habit Completion Toggle"
     implemented: true
-    working: true
+    working: false
     file: "/app/frontend/app/index.tsx"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
     needs_retesting: false
     status_history:
       - working: true
         agent: "main"
         comment: "Checkbox functionality working, updates backend via API calls"
+      - working: false
+        agent: "testing"
+        comment: "Critical: TouchableOpacity components not rendering as clickable elements in web browser. Checkboxes visible but not interactive via web. This is a React Native web compatibility issue - likely works on actual mobile devices but not accessible via browser testing."
         
   - task: "Theme Toggle (Light/Dark Mode)"
     implemented: true
